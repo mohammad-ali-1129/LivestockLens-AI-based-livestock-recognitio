@@ -3,18 +3,19 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:client": "vite",
-    "dev:server": "tsx watch server/index.ts",
-    "dev:ai": "ai_service\\venv\\Scripts\\python.exe -m uvicorn main:app --app-dir ai_service --host 127.0.0.1 --port 8000",
-    "seed": "tsx server/seed.ts",
-    "typecheck:server": "tsc -p tsconfig.server.json --noEmit",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "test": "vitest run",
-    "preview": "vite preview"
-  },
+ "scripts": {
+  "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+  "dev:client": "vite",
+  "dev:server": "tsx watch server/index.ts",
+  "start": "tsx server/index.ts",
+  "dev:ai": "ai_service\\venv\\Scripts\\python.exe -m uvicorn main:app --app-dir ai_service --host 127.0.0.1 --port 8000",
+  "seed": "tsx server/seed.ts",
+  "typecheck:server": "tsc -p tsconfig.server.json --noEmit",
+  "build": "tsc -b && vite build",
+  "lint": "oxlint",
+  "test": "vitest run",
+  "preview": "vite preview"
+},
   "dependencies": {
     "@react-oauth/google": "^0.13.5",
     "@tanstack/react-query": "^5.102.8",
