@@ -1,0 +1,117 @@
+BREED_KNOWLEDGE = {
+    "GIR": {
+        "name": "Gir",
+        "species": "Cattle",
+        "origin": "Gujarat, India (Gir forest region)",
+        "physicalCharacteristics": [
+            "Prominent convex forehead and broad skull",
+            "Long pendulous ears curled at the tip",
+            "Well-developed thoracic dorsal hump",
+            "Speckled reddish-brown to white-spotted coat",
+        ],
+        "climateSuitability": "Arid & semi-arid tropical climates (high heat tolerance)",
+        "typicalWeightRange": "350–500 kg (cows), 500–650 kg (bulls)",
+        "typicalMilkRange": "12–20 L/day (1,800–3,000 L per lactation)",
+        "heatTolerance": "Excellent (up to 45–48°C)",
+        "managementInfo": "Docile temperament; benefits from clean dry bedding, mineral supplementation, and seasonal FMD/HS vaccination.",
+        "description": "Iconic Bos indicus zebu dairy breed from Gujarat known for A2 milk quality, tick resistance, and tropical heat endurance.",
+    },
+    "SAHIWAL": {
+        "name": "Sahiwal",
+        "species": "Cattle",
+        "origin": "Punjab / Sindh region",
+        "physicalCharacteristics": [
+            "Reddish-dun to mahogany uniform coat",
+            "Loose voluminous dewlap and naval flap",
+            "Short thick horns and medium-large hump",
+        ],
+        "climateSuitability": "Hot tropical & subtropical dairy zones",
+        "typicalWeightRange": "400–550 kg",
+        "typicalMilkRange": "14–22 L/day (2,200–3,200 L per lactation)",
+        "heatTolerance": "Excellent",
+        "managementInfo": "High butterfat dairy zebu; requires balanced green fodder + concentrate ration during peak lactation.",
+        "description": "Premier Bos indicus dairy breed prized for high butterfat percentage, parasite resistance, and calm temperament.",
+    },
+    "RED SINDHI": {
+        "name": "Red Sindhi",
+        "species": "Cattle",
+        "origin": "Sindh / Balochistan",
+        "physicalCharacteristics": [
+            "Deep reddish-brown hide with compact frame",
+            "Thick curving horns emerging laterally",
+            "Moderately pendulous dewlap",
+        ],
+        "climateSuitability": "Warm humid and dry coastal/tropical regions",
+        "typicalWeightRange": "320–450 kg",
+        "typicalMilkRange": "10–16 L/day",
+        "heatTolerance": "Very High",
+        "managementInfo": "Compact feed-efficient breed suited for smallholder and medium dairy operations.",
+        "description": "Hardy zebu dairy breed adaptable to diverse tropical conditions with strong disease resilience.",
+    },
+    "HOLSTEIN FRIESIAN": {
+        "name": "Holstein Friesian",
+        "species": "Cattle",
+        "origin": "Netherlands / Northern Germany",
+        "physicalCharacteristics": [
+            "Distinctive black-and-white (or red-and-white) piebald markings",
+            "Straight level backline with no dorsal hump",
+            "Large frame and high-capacity udder conformation",
+        ],
+        "climateSuitability": "Temperate climates; requires cooling/misting in tropical summers",
+        "typicalWeightRange": "580–750 kg",
+        "typicalMilkRange": "25–35+ L/day",
+        "heatTolerance": "Moderate (heat stress risk above 30°C THI)",
+        "managementInfo": "High metabolic demand; requires high-energy TMR feed, misting/shade cooling, and routine mastitis monitoring.",
+        "description": "World's highest-volume Bos taurus dairy breed, requiring proactive thermal and nutritional management in warm regions.",
+    },
+    "THARPARKAR": {
+        "name": "Tharparkar",
+        "species": "Cattle",
+        "origin": "Thar Desert (Rajasthan / Sindh)",
+        "physicalCharacteristics": [
+            "White to light silver-grey coat",
+            "Medium lyre-shaped horns",
+            "Compact dual-purpose frame",
+        ],
+        "climateSuitability": "Extreme arid desert & drought-prone regions",
+        "typicalWeightRange": "380–480 kg",
+        "typicalMilkRange": "10–16 L/day",
+        "heatTolerance": "Exceptional",
+        "managementInfo": "Thrives on sparse forage; maintain water trough access and mineral blocks.",
+        "description": "Dual-purpose white zebu breed renowned for drought resilience and reliable dairy yield under arid conditions.",
+    },
+    "KANKREJ": {
+        "name": "Kankrej",
+        "species": "Cattle",
+        "origin": "North Gujarat & Rajasthan",
+        "physicalCharacteristics": [
+            "Silver-grey to iron-black coat",
+            "Large strong lyre-shaped horns",
+            "Heavy dewlap and muscular frame",
+        ],
+        "climateSuitability": "Hot semi-arid plains",
+        "typicalWeightRange": "420–600 kg",
+        "typicalMilkRange": "10–15 L/day",
+        "heatTolerance": "Excellent",
+        "managementInfo": "Strong dual-purpose (dairy + draught) breed with high disease resistance.",
+        "description": "One of the heaviest Indian zebu breeds, valued for endurance, A2 milk, and disease hardiness.",
+    },
+}
+
+
+def get_breed_info(breed_name: str) -> dict:
+    key = breed_name.strip().upper().replace("_", " ")
+    if key in BREED_KNOWLEDGE:
+        return BREED_KNOWLEDGE[key]
+    return {
+        "name": breed_name,
+        "species": "Cattle",
+        "origin": "Reference catalog entry pending",
+        "physicalCharacteristics": [],
+        "climateSuitability": "Verify with breed registry",
+        "typicalWeightRange": "N/A",
+        "typicalMilkRange": "N/A",
+        "heatTolerance": "N/A",
+        "managementInfo": "Consult regional livestock extension guidelines.",
+        "description": f"Predicted class '{breed_name}'. Add detailed metadata to breed knowledge database.",
+    }
